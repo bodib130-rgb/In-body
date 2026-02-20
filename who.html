@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Akaber Smart InBody - Who We Serve</title>
+
+<style>
+body { margin:0; font-family: Arial, sans-serif; background:#f8f8f8; }
+header{
+  background:#000; color:#fff; padding:20px 40px;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.logo{ font-size:22px; font-weight:bold; }
+nav a{ color:#fff; margin:0 12px; text-decoration:none; font-size:16px; }
+nav a:hover{ text-decoration:underline; }
+.lang-switch{
+  background:#fff; color:#000; border:none; padding:8px 16px;
+  border-radius:6px; cursor:pointer; font-weight:bold;
+}
+
+.hero{
+  background:#fff; padding:60px 40px; text-align:center;
+}
+.hero h1{ margin:0 0 12px 0; font-size:40px; }
+.hero p{ margin:0 auto; max-width:820px; color:#555; font-size:16px; line-height:1.7; }
+
+.container{
+  max-width:1100px; margin:0 auto; padding:40px;
+  display:grid; grid-template-columns: repeat(3, 1fr); gap:22px;
+}
+@media (max-width: 900px){
+  .container{ grid-template-columns: 1fr; }
+}
+
+.card{
+  background:#fff; border-radius:18px; padding:28px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.10);
+  text-align:center;
+}
+.icon{
+  font-size:48px; margin-bottom:12px;
+}
+.card h3{ margin:8px 0 10px; font-size:22px; }
+.card p{ color:#555; line-height:1.7; font-size:15px; }
+
+footer{
+  background:#000; color:#fff; text-align:center;
+  padding:20px; margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Akaber Smart InBody</div>
+
+  <nav>
+    <a href="home.html" id="navHome"></a>
+    <a href="products.html" id="navProducts"></a>
+    <a href="who.html" id="navWho"></a>
+    <a href="why.html" id="navWhy"></a>
+    <a href="contact.html" id="navContact"></a>
+  </nav>
+
+  <button class="lang-switch" onclick="toggleLanguage()">AR / EN</button>
+</header>
+
+<section class="hero">
+  <h1 id="pageTitle"></h1>
+  <p id="pageDesc"></p>
+</section>
+
+<section class="container">
+  <div class="card">
+    <div class="icon">🏋️</div>
+    <h3 id="c1Title"></h3>
+    <p id="c1Desc"></p>
+  </div>
+
+  <div class="card">
+    <div class="icon">🥗</div>
+    <h3 id="c2Title"></h3>
+    <p id="c2Desc"></p>
+  </div>
+
+  <div class="card">
+    <div class="icon">👨‍⚕️</div>
+    <h3 id="c3Title"></h3>
+    <p id="c3Desc"></p>
+  </div>
+</section>
+
+<footer>
+  <p id="footerText"></p>
+</footer>
+
+<script>
+const content = {
+  ar: {
+    dir: "rtl",
+    nav: { home:"الرئيسية", products:"الأجهزة", who:"من نخدم", why:"لماذا Akaber", contact:"تواصل معنا" },
+    title: "من نخدم",
+    desc: "توفر Akaber Smart InBody حلول تحليل مكونات الجسم لمختلف القطاعات المهنية.",
+    cards: [
+      { t:"الجيمات", d:"نساعد الجيمات على متابعة تطور العملاء بدقة من خلال أجهزة تحليل متقدمة وسهلة الاستخدام." },
+      { t:"مراكز التغذية", d:"نوفّر لمراكز التغذية أدوات دقيقة لقياس الدهون والعضلات ومتابعة برامج الدايت." },
+      { t:"الدكاترة والكوتش", d:"أجهزة مناسبة للاستخدام الطبي والاحترافي مع تقارير شاملة لدعم القرارات العلاجية والتدريبية." }
+    ],
+    footer: "© 2026 Akaber Smart InBody - جميع الحقوق محفوظة"
+  },
+  en: {
+    dir: "ltr",
+    nav: { home:"Home", products:"Products", who:"Who We Serve", why:"Why Akaber", contact:"Contact" },
+    title: "Who We Serve",
+    desc: "Akaber Smart InBody provides body composition analysis solutions for various professional sectors.",
+    cards: [
+      { t:"Gyms", d:"We help gyms track client progress accurately using advanced and user-friendly analysis devices." },
+      { t:"Nutrition Centers", d:"Accurate tools for measuring body fat, muscle mass, and monitoring diet programs." },
+      { t:"Doctors & Coaches", d:"Professional devices with detailed reports to support medical and training decisions." }
+    ],
+    footer: "© 2026 Akaber Smart InBody - All Rights Reserved"
+  }
+};
+
+let currentLang = localStorage.getItem("language") || "en";
+
+function applyLanguage(lang){
+  document.body.dir = content[lang].dir;
+
+  document.getElementById("navHome").innerText = content[lang].nav.home;
+  document.getElementById("navProducts").innerText = content[lang].nav.products;
+  document.getElementById("navWho").innerText = content[lang].nav.who;
+  document.getElementById("navWhy").innerText = content[lang].nav.why;
+  document.getElementById("navContact").innerText = content[lang].nav.contact;
+
+  document.getElementById("pageTitle").innerText = content[lang].title;
+  document.getElementById("pageDesc").innerText = content[lang].desc;
+
+  document.getElementById("c1Title").innerText = content[lang].cards[0].t;
+  document.getElementById("c1Desc").innerText = content[lang].cards[0].d;
+
+  document.getElementById("c2Title").innerText = content[lang].cards[1].t;
+  document.getElementById("c2Desc").innerText = content[lang].cards[1].d;
+
+  document.getElementById("c3Title").innerText = content[lang].cards[2].t;
+  document.getElementById("c3Desc").innerText = content[lang].cards[2].d;
+
+  document.getElementById("footerText").innerText = content[lang].footer;
+}
+
+function toggleLanguage(){
+  currentLang = currentLang === "ar" ? "en" : "ar";
+  localStorage.setItem("language", currentLang);
+  applyLanguage(currentLang);
+}
+
+applyLanguage(currentLang);
+</script>
+
+</body>
+</html>

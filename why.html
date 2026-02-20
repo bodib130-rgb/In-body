@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Akaber Smart InBody - Why Akaber</title>
+
+<style>
+body { margin:0; font-family: Arial, sans-serif; background:#f8f8f8; }
+header{
+  background:#000; color:#fff; padding:20px 40px;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.logo{ font-size:22px; font-weight:bold; }
+nav a{ color:#fff; margin:0 12px; text-decoration:none; font-size:16px; }
+nav a:hover{ text-decoration:underline; }
+.lang-switch{
+  background:#fff; color:#000; border:none; padding:8px 16px;
+  border-radius:6px; cursor:pointer; font-weight:bold;
+}
+
+.hero{
+  background:#fff; padding:60px 40px; text-align:center;
+}
+.hero h1{ margin:0 0 12px 0; font-size:40px; }
+.hero p{ margin:0 auto; max-width:820px; color:#555; font-size:16px; line-height:1.7; }
+
+.container{
+  max-width:1100px; margin:0 auto; padding:40px;
+  display:grid; grid-template-columns: repeat(3, 1fr); gap:22px;
+}
+@media (max-width: 900px){
+  .container{ grid-template-columns: 1fr; }
+}
+
+.card{
+  background:#fff; border-radius:18px; padding:28px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.10);
+  text-align:center;
+}
+.icon{
+  font-size:46px; margin-bottom:10px;
+}
+.card h3{ margin:8px 0 10px; font-size:22px; }
+.card p{ color:#555; line-height:1.7; font-size:15px; }
+
+.cta{
+  text-align:center; margin:20px 0 60px;
+}
+.btn{
+  border:none; border-radius:14px; padding:14px 22px;
+  cursor:pointer; font-size:16px; margin:6px;
+}
+.btn-primary{ background:#000; color:#fff; }
+.btn-primary:hover{ background:#222; }
+.btn-ghost{ background:#fff; color:#000; border:1px solid #000; }
+.btn-ghost:hover{ background:#f2f2f2; }
+
+footer{
+  background:#000; color:#fff; text-align:center;
+  padding:20px; margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Akaber Smart InBody</div>
+
+  <nav>
+    <a href="home.html" id="navHome"></a>
+    <a href="products.html" id="navProducts"></a>
+    <a href="who.html" id="navWho"></a>
+    <a href="why.html" id="navWhy"></a>
+    <a href="contact.html" id="navContact"></a>
+  </nav>
+
+  <button class="lang-switch" onclick="toggleLanguage()">AR / EN</button>
+</header>
+
+<section class="hero">
+  <h1 id="pageTitle"></h1>
+  <p id="pageDesc"></p>
+</section>
+
+<section class="container">
+  <div class="card">
+    <div class="icon">🎯</div>
+    <h3 id="c1Title"></h3>
+    <p id="c1Desc"></p>
+  </div>
+
+  <div class="card">
+    <div class="icon">🧠</div>
+    <h3 id="c2Title"></h3>
+    <p id="c2Desc"></p>
+  </div>
+
+  <div class="card">
+    <div class="icon">🛠️</div>
+    <h3 id="c3Title"></h3>
+    <p id="c3Desc"></p>
+  </div>
+
+  <div class="card">
+    <div class="icon">📊</div>
+    <h3 id="c4Title"></h3>
+    <p id="c4Desc"></p>
+  </div>
+
+  <div class="card">
+    <div class="icon">🤝</div>
+    <h3 id="c5Title"></h3>
+    <p id="c5Desc"></p>
+  </div>
+
+  <div class="card">
+    <div class="icon">⭐</div>
+    <h3 id="c6Title"></h3>
+    <p id="c6Desc"></p>
+  </div>
+</section>
+
+<div class="cta">
+  <button class="btn btn-primary" onclick="goContact()" id="btnQuote"></button>
+  <button class="btn btn-ghost" onclick="goContact()" id="btnContact"></button>
+</div>
+
+<footer>
+  <p id="footerText"></p>
+</footer>
+
+<script>
+const content = {
+  ar: {
+    dir: "rtl",
+    nav: { home:"الرئيسية", products:"الأجهزة", who:"من نخدم", why:"لماذا Akaber", contact:"تواصل معنا" },
+    title: "لماذا Akaber Smart InBody",
+    desc: "نحن لا نوفّر أجهزة فقط، بل نقدّم حلول متكاملة لتحليل مكونات الجسم بدقة واحترافية.",
+    cards: [
+      { t:"دقة عالية", d:"أجهزة مصممة لتقديم نتائج دقيقة وموثوقة لدعم قراراتك المهنية." },
+      { t:"خبرة ومعرفة", d:"فريقنا يفهم احتياجات السوق ويقدّم الحل الأنسب لكل عميل." },
+      { t:"دعم فني", d:"تركيب، تدريب، وصيانة مستمرة لضمان أفضل أداء." },
+      { t:"تقارير احترافية", d:"تقارير واضحة تساعد على متابعة التقدم واتخاذ قرارات صحيحة." },
+      { t:"شراكة طويلة", d:"نحن شركاء نجاح مع عملائنا وليس مجرد مورد أجهزة." },
+      { t:"جودة مضمونة", d:"نلتزم بأعلى معايير الجودة في كل جهاز نقدّمه." }
+    ],
+    btnQuote: "اطلب عرض سعر",
+    btnContact: "تواصل معنا",
+    footer: "© 2026 Akaber Smart InBody - جميع الحقوق محفوظة"
+  },
+  en: {
+    dir: "ltr",
+    nav: { home:"Home", products:"Products", who:"Who We Serve", why:"Why Akaber", contact:"Contact" },
+    title: "Why Akaber Smart InBody",
+    desc: "We don’t just provide devices — we deliver complete body composition analysis solutions.",
+    cards: [
+      { t:"High Accuracy", d:"Devices designed to deliver precise and reliable results." },
+      { t:"Expertise", d:"A team that understands market needs and offers the right solutions." },
+      { t:"Technical Support", d:"Installation, training, and continuous maintenance." },
+      { t:"Professional Reports", d:"Clear reports to track progress and support decisions." },
+      { t:"Long-term Partnership", d:"We build success partnerships, not just sales." },
+      { t:"Guaranteed Quality", d:"Committed to the highest quality standards." }
+    ],
+    btnQuote: "Request a Quote",
+    btnContact: "Contact Us",
+    footer: "© 2026 Akaber Smart InBody - All Rights Reserved"
+  }
+};
+
+let currentLang = localStorage.getItem("language") || "en";
+
+function applyLanguage(lang){
+  document.body.dir = content[lang].dir;
+
+  document.getElementById("navHome").innerText = content[lang].nav.home;
+  document.getElementById("navProducts").innerText = content[lang].nav.products;
+  document.getElementById("navWho").innerText = content[lang].nav.who;
+  document.getElementById("navWhy").innerText = content[lang].nav.why;
+  document.getElementById("navContact").innerText = content[lang].nav.contact;
+
+  document.getElementById("pageTitle").innerText = content[lang].title;
+  document.getElementById("pageDesc").innerText = content[lang].desc;
+
+  content[lang].cards.forEach((c, i) => {
+    document.getElementById(`c${i+1}Title`).innerText = c.t;
+    document.getElementById(`c${i+1}Desc`).innerText = c.d;
+  });
+
+  document.getElementById("btnQuote").innerText = content[lang].btnQuote;
+  document.getElementById("btnContact").innerText = content[lang].btnContact;
+
+  document.getElementById("footerText").innerText = content[lang].footer;
+}
+
+function toggleLanguage(){
+  currentLang = currentLang === "ar" ? "en" : "ar";
+  localStorage.setItem("language", currentLang);
+  applyLanguage(currentLang);
+}
+
+function goContact(){
+  window.location.href = "contact.html";
+}
+
+applyLanguage(currentLang);
+</script>
+
+</body>
+</html>

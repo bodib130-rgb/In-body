@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Akaber Smart InBody</title>
+<style>
+/* تصميم الشاشة كاملة */
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff; /* خلفية بيضا */
+  flex-direction: column;
+}
+
+h1 {
+  font-size: 60px;
+  color: #000;
+  margin: 0;
+  font-weight: bold;
+}
+
+h2 {
+  font-size: 24px;
+  color: #555;
+  margin: 10px 0 40px 0;
+}
+
+.language-text {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: #000;
+  font-weight: bold;
+}
+
+button {
+  background-color: #000;
+  color: #fff;
+  border: none;
+  padding: 15px 50px;
+  margin: 10px;
+  border-radius: 12px;
+  font-size: 22px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #333;
+}
+</style>
+</head>
+<body>
+
+<h1>مرحبًا</h1>
+<h1>Welcome</h1>
+<div class="language-text">اختر اللغة | Choose Language</div>
+
+<div>
+  <button onclick="chooseLanguage('ar')">عربي</button>
+  <button onclick="chooseLanguage('en')">English</button>
+</div>
+
+<script>
+function chooseLanguage(lang) {
+  // حفظ اللغة في المتصفح
+  localStorage.setItem('language', lang);
+
+  // تحويل للصفحة الرئيسية
+  window.location.href = 'home.html';
+}
+
+// لو المستخدم فتح الموقع قبل كده، يفتح على الصفحة الرئيسية مباشرة
+const savedLang = localStorage.getItem('language');
+if(savedLang) {
+  window.location.href = 'home.html';
+}
+</script>
+
+</body>
+</html>
